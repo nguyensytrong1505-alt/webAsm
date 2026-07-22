@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Cart | LumaPhone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      body { font-family: "Inter", sans-serif; background: linear-gradient(135deg, #07111f 0%, #102442 45%, #091425 100%); color: #eaf2ff; }
+      .navbar { background: rgba(8, 14, 29, 0.92); backdrop-filter: blur(10px); }
+      .panel { background: rgba(15, 27, 47, 0.95); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; }
+      .btn-accent { background: linear-gradient(135deg, #4f8cff, #9f7cff); color: #fff; border: none; }
+      .btn-accent:hover { color: #fff; filter: brightness(1.08); }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">LumaPhone</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navLinks">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+            <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+            <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+            <li class="nav-item"><a class="nav-link active" href="cart.html">Cart <span id="cartCount" class="badge rounded-pill bg-light text-dark">0</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <div class="panel p-4 p-lg-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h2 class="fw-bold">Your cart</h2>
+            <p class="text-light-emphasis mb-0">Review your selected smartphones and proceed to checkout.</p>
+          </div>
+          <button class="btn btn-outline-light" onclick="clearCart()">Clear cart</button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="mt-4 border-top border-light border-opacity-10 pt-3">
+          <div class="d-flex justify-content-between">
+            <h5>Total</h5>
+            <h5 id="cartTotal">$0</h5>
+          </div>
+          <button class="btn btn-accent mt-3" onclick="checkout()">Checkout</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const cartCount = document.getElementById("cartCount");
+      const cartItems = document.getElementById("cartItems");
+      const cartTotal = document.getElementById("cartTotal");
+      function getCart() {
+        return JSON.parse(localStorage.getItem("lumaCart") || "[]");
+      }
+      function saveCart(cart) {
+        localStorage.setItem("lumaCart", JSON.stringify(cart));
+      }
+      function renderCartCount() {
+        const cart = getCart();
+        cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+      }
+      function renderCart() {
+        const cart = getCart();
+        if (!cart.length) {
+          cartItems.innerHTML = '<div class="alert alert-secondary">Your cart is empty. Browse the homepage to add phones.</div>';
+          cartTotal.textContent = "$0";
+          renderCartCount();
+          return;
+        }
+        let html = "";
+        let total = 0;
+        cart.forEach((item) => {
+          total += item.price * item.quantity;
+          html += `
+            <div class="d-flex justify-content-between align-items-center border-bottom border-light border-opacity-10 py-3">
+              <div>
+                <h6 class="mb-1">${item.name}</h6>
+                <p class="mb-0 text-light-emphasis">$${item.price} × ${item.quantity}</p>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-sm btn-outline-light" onclick="updateQuantity(${item.id}, -1)">-</button>
+                <span>${item.quantity}</span>
+                <button class="btn btn-sm btn-outline-light" onclick="updateQuantity(${item.id}, 1)">+</button>
+              </div>
+            </div>
+          `;
+        });
+        cartItems.innerHTML = html;
+        cartTotal.textContent = `$${total}`;
+        renderCartCount();
+      }
+      function updateQuantity(id, value) {
+        const cart = getCart();
+        const item = cart.find((entry) => entry.id === id);
+        if (!item) return;
+        item.quantity += value;
+        if (item.quantity <= 0) {
+          const updated = cart.filter((entry) => entry.id !== id);
+          saveCart(updated);
+        } else {
+          saveCart(cart);
+        }
+        renderCart();
+      }
+      function clearCart() {
+        saveCart([]);
+        renderCart();
+      }
+      function checkout() {
+        if (!getCart().length) {
+          alert("Your cart is empty.");
+          return;
+        }
+        alert("Checkout is ready. We will contact you shortly to confirm your order.");
+      }
+      renderCart();
+    </script>
+  </body>
+</html>

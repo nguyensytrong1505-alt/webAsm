@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LumaPhone | Premium Smartphones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: #0f1b2f;
+        --accent: #4f8cff;
+        --accent-2: #9f7cff;
+        --text: #eaf2ff;
+        --muted: #9fb0ca;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #07111f 0%, #102442 45%, #091425 100%);
+        color: var(--text);
+      }
+      .navbar {
+        background: rgba(8, 14, 29, 0.92);
+        backdrop-filter: blur(10px);
+      }
+      .hero-card {
+        background: linear-gradient(120deg, rgba(79, 140, 255, 0.25), rgba(159, 124, 255, 0.2));
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 22px;
+      }
+      .product-card {
+        background: rgba(15, 27, 47, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+      }
+      .badge-soft {
+        background: rgba(79, 140, 255, 0.18);
+        color: #9dc2ff;
+      }
+      .btn-accent {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #fff;
+        border: none;
+      }
+      .btn-accent:hover {
+        color: #fff;
+        filter: brightness(1.08);
+      }
+      .feature-icon {
+        font-size: 1.5rem;
+      }
+      .carousel-card {
+        background: rgba(15, 27, 47, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        overflow: hidden;
+      }
+      .carousel-card img {
+        height: 360px;
+        object-fit: cover;
+        transform: scale(1.03);
+        transition: transform 0.8s ease;
+      }
+      .carousel-card:hover img {
+        transform: scale(1.08);
+      }
+      .carousel-caption {
+        background: linear-gradient(90deg, rgba(7, 17, 31, 0.88), rgba(7, 17, 31, 0.2));
+        border-radius: 16px;
+        left: 24px;
+        right: auto;
+        bottom: 24px;
+        max-width: 420px;
+        padding: 18px 20px;
+      }
+      .carousel-control-prev,
+      .carousel-control-next {
+        width: 48px;
+        height: 48px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255,255,255,0.12);
+        border-radius: 50%;
+        margin: 0 16px;
+      }
+      .carousel-indicators [data-bs-target] {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin: 0 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">LumaPhone</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navLinks">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+            <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+            <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+            <li class="nav-item"><a class="nav-link" href="cart.html">Cart <span id="cartCount" class="badge rounded-pill bg-light text-dark">0</span></a></li>
+          </ul>
+          <a class="btn btn-accent btn-sm" href="register.html">Join the launch</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <section class="hero-card p-4 p-lg-5 mb-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="badge badge-soft mb-3">New collection • 2026</span>
+            <h1 class="display-5 fw-bold mb-3">Smartphones crafted to power productivity and play.</h1>
+            <p class="lead text-light-emphasis">Discover premium devices, fast delivery, and exclusive bundles curated for modern lifestyles.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#products" class="btn btn-accent px-4">Shop latest phones</a>
+              <a href="contact.html" class="btn btn-outline-light px-4">Talk to our advisors</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80" alt="Premium smartphone" class="img-fluid rounded-4 shadow" />
+          </div>
+        </div>
+      </section>
+
+      <section class="row g-4 mb-5">
+        <div class="col-md-4">
+          <div class="p-4 rounded-4 border border-light border-opacity-10 h-100" style="background: rgba(255,255,255,0.05);">
+            <div class="feature-icon mb-2">⚡</div>
+            <h5>Fast Checkout</h5>
+            <p class="text-light-emphasis mb-0">Smooth order flow with secure payments and instant delivery updates.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 rounded-4 border border-light border-opacity-10 h-100" style="background: rgba(255,255,255,0.05);">
+            <div class="feature-icon mb-2">🛡️</div>
+            <h5>Warranty Protected</h5>
+            <p class="text-light-emphasis mb-0">Every device includes official support and extended protection options.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 rounded-4 border border-light border-opacity-10 h-100" style="background: rgba(255,255,255,0.05);">
+            <div class="feature-icon mb-2">📦</div>
+            <h5>Free Delivery</h5>
+            <p class="text-light-emphasis mb-0">Enjoy hassle-free shipping with tracking from dispatch to doorstep.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-5">
+        <div class="carousel-card">
+          <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="0" class="active"></button>
+              <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="1"></button>
+              <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="2"></button>
+              <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="3"></button>
+              <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="4"></button>
+            </div>
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="iPhone 15 Pro" />
+                <div class="carousel-caption d-none d-md-block text-start">
+                  <span class="badge badge-soft mb-2">Featured flagship</span>
+                  <h3 class="fw-bold">iPhone 15 Pro</h3>
+                  <p class="mb-0">Premium titanium finish with impressive camera upgrades.</p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1616348437218-2b4d2f0e3d57?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="Samsung Galaxy S24 Ultra" />
+                <div class="carousel-caption d-none d-md-block text-start">
+                  <span class="badge badge-soft mb-2">Top pick</span>
+                  <h3 class="fw-bold">Samsung Galaxy S24 Ultra</h3>
+                  <p class="mb-0">Ultra-sharp display and zoom-ready camera for everyday power.</p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="Google Pixel 8 Pro" />
+                <div class="carousel-caption d-none d-md-block text-start">
+                  <span class="badge badge-soft mb-2">Best camera</span>
+                  <h3 class="fw-bold">Google Pixel 8 Pro</h3>
+                  <p class="mb-0">Smart photography with a clean experience and seamless AI features.</p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="OnePlus 12" />
+                <div class="carousel-caption d-none d-md-block text-start">
+                  <span class="badge badge-soft mb-2">Speed champion</span>
+                  <h3 class="fw-bold">OnePlus 12</h3>
+                  <p class="mb-0">Lightning-fast performance and sleek design for power users.</p>
+                </div>
+              </div>
+              <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="Xiaomi 14" />
+                <div class="carousel-caption d-none d-md-block text-start">
+                  <span class="badge badge-soft mb-2">Value favorite</span>
+                  <h3 class="fw-bold">Xiaomi 14</h3>
+                  <p class="mb-0">High-end display and premium specs at a competitive price.</p>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="products">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h2 class="fw-bold">Featured devices</h2>
+            <p class="text-light-emphasis mb-0">Choose the phone that matches your routine.</p>
+          </div>
+          <a href="cart.html" class="btn btn-outline-light">View cart</a>
+        </div>
+        <div id="productGrid" class="row g-4"></div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const products = [
+        {
+          id: 1,
+          name: "iPhone 15 Pro Max",
+          price: 1399,
+          description: "Ultra-premium titanium build, pro-grade camera system, and flagship performance.",
+          image: "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 2,
+          name: "SamSung Galaxy S24 Ultra",
+          price: 1299,
+          description: "Immersive AMOLED display, powerful zoom, and AI features built for productivity.",
+          image: "https://viostore.vn/wp-content/uploads/2024/09/1-7.png"
+        },
+        {
+          id: 3,
+          name: "Google Pixel 8 Pro",
+          price: 999,
+          description: "Exceptional photography, smart assistance, and clean Android experience day to day.",
+          image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 4,
+          name: "OnePlus 12",
+          price: 899,
+          description: "Lightning-fast performance and a premium feel for speed-focused users.",
+          image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 5,
+          name: "Xiaomi 14",
+          price: 799,
+          description: "A beautiful display and high-end specs packed into a smart value package.",
+          image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 6,
+          name: "iPhone 16 Plus 256GB - Chính hãng VN/A - MXY13VN/A",
+          price: 749,
+          description: "Bold design, clean software experience, and a modern everyday companion.",
+          image: "https://minhtuanmobile.com/uploads/products/260109025047-iphone-16-plus-256gb-2.jpg"
+        },
+        {
+          id: 7,
+          name: "Samsung Galaxy Z Fold5",
+          price: 1599,
+          description: "Foldable innovation with a large display for multitasking and immersive entertainment.",
+          image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 8,
+          name: "iPhone 17 Pro Max 256GB - Chính hãng VN",
+          price: 1199,
+          description: "Built for gaming with elite performance, cooling, and vibrant visuals.",
+          image: "https://minhtuanmobile.com/uploads/products/iphone-17-pro-max-256gb-1-2512270207131.jpg"
+        },
+        {
+          id: 9,
+          name: "iPhone 17 Pro Max 1TB Chính Hãng",
+          price: 1299,
+          description: "A cinematic flagship with a stunning display and pro-level camera controls.",
+          image: "https://cdn-v2.didongviet.vn/files/products/2025/8/13/1/1757762262347_iphone_17_pro_pro_max_didongviet.jpg?width=1080&quality=75&format=avif"
+        }
+      ];
+
+      const productGrid = document.getElementById("productGrid");
+      const cartCount = document.getElementById("cartCount");
+
+      function getCart() {
+        return JSON.parse(localStorage.getItem("lumaCart") || "[]") ;
+      }
+
+      function saveCart(cart) {
+        localStorage.setItem("lumaCart", JSON.stringify(cart));
+      }
+
+      function renderCartCount() {
+        const cart = getCart();
+        cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+      }
+
+      function addToCart(id) {
+        const cart = getCart();
+        const product = products.find((item) => item.id === id);
+        const existing = cart.find((item) => item.id === id);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({ ...product, quantity: 1 });
+        }
+        saveCart(cart);
+        renderCartCount();
+        alert(`${product.name} added to your cart.`);
+      }
+
+      function renderProducts() {
+        productGrid.innerHTML = "";
+        products.forEach((product) => {
+          const card = document.createElement("div");
+          card.className = "col-lg-4";
+          card.innerHTML = `
+            <div class="product-card p-3 h-100">
+              <img src="${product.image}" class="img-fluid rounded-3 mb-3" alt="${product.name}" />
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="fw-bold mb-0">${product.name}</h5>
+                <span class="badge badge-soft">$${product.price}</span>
+              </div>
+              <p class="text-light-emphasis">${product.description}</p>
+              <button class="btn btn-accent w-100" onclick="addToCart(${product.id})">Add to cart</button>
+            </div>
+          `;
+          productGrid.appendChild(card);
+        });
+      }
+
+      renderProducts();
+      renderCartCount();
+    </script>
+  </body>
+</html>
