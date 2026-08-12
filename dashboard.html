@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | LumaPhone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: #0f1b2f;
+        --accent: #4f8cff;
+        --accent-2: #9f7cff;
+        --text: #eaf2ff;
+        --muted: #9fb0ca;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #07111f 0%, #102442 45%, #091425 100%);
+        color: var(--text);
+        overflow-x: hidden;
+        position: relative;
+      }
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        z-index: 0;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.28;
+        pointer-events: none;
+        animation: floatGlow 7s ease-in-out infinite alternate;
+      }
+      body::before {
+        width: 380px;
+        height: 380px;
+        top: -120px;
+        right: -90px;
+        background: #4f8cff;
+      }
+      body::after {
+        width: 280px;
+        height: 280px;
+        bottom: -60px;
+        left: -60px;
+        background: #9f7cff;
+        animation-delay: 1s;
+      }
+      main,
+      nav {
+        position: relative;
+        z-index: 1;
+      }
+      .navbar {
+        background: rgba(8, 14, 29, 0.82);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+      .panel {
+        background: rgba(15, 27, 47, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        box-shadow: 0 16px 42px rgba(0,0,0,0.25);
+      }
+      .hero-panel {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(120deg, rgba(79, 140, 255, 0.24), rgba(159, 124, 255, 0.2));
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 30px;
+        box-shadow: 0 24px 60px rgba(0,0,0,0.26);
+      }
+      .hero-panel::before {
+        content: "";
+        position: absolute;
+        inset: -20% auto auto 62%;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255,255,255,0));
+        filter: blur(12px);
+      }
+      .metric-card {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+        background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+      }
+      .badge-soft {
+        background: rgba(79, 140, 255, 0.18);
+        color: #9dc2ff;
+      }
+      .btn-accent {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #fff;
+        border: none;
+        box-shadow: 0 10px 24px rgba(79, 140, 255, 0.25);
+      }
+      .btn-accent:hover {
+        color: #fff;
+        filter: brightness(1.08);
+      }
+      .table-dark-custom {
+        --bs-table-bg: transparent;
+        --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+        --bs-table-hover-bg: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+      }
+      .table-dark-custom th,
+      .table-dark-custom td {
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 0.35rem 0.7rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .status-pending {
+        background: rgba(255, 193, 7, 0.16);
+        color: #ffc857;
+      }
+      .status-processing {
+        background: rgba(79, 140, 255, 0.18);
+        color: #8fb6ff;
+      }
+      .status-completed {
+        background: rgba(25, 135, 84, 0.2);
+        color: #6fe0a6;
+      }
+      @keyframes floatGlow {
+        from { transform: translateY(0px) scale(1); }
+        to { transform: translateY(24px) scale(1.06); }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">LumaPhone</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navLinks">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="dashboard.html">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="customer.html">Customer</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+            <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+            <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+            <li class="nav-item"><a class="nav-link" href="cart.html">Cart <span id="cartCount" class="badge rounded-pill bg-light text-dark">0</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-4 py-lg-5">
+      <section class="row g-4 mb-4">
+        <div class="col-lg-8">
+          <div class="panel hero-panel p-4 p-lg-5">
+            <span class="badge badge-soft mb-3">Hệ thống quản lý bán điện thoại</span>
+            <h1 class="display-6 fw-bold mb-3">Điều hành doanh thu, kho hàng và đơn hàng như một thương hiệu công nghệ hàng đầu.</h1>
+            <p class="text-light-emphasis mb-4">Quản lý sản phẩm, cập nhật trạng thái đơn hàng, theo dõi khách hàng và kiểm soát tồn kho hiệu quả trong một không gian trực quan và hiện đại.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="index.html" class="btn btn-accent">Xem cửa hàng</a>
+              <button class="btn btn-outline-light" onclick="resetDemoData()">Khôi phục dữ liệu mẫu</button>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <span class="stat-pill">📈 +18% growth this month</span>
+              <span class="stat-pill">🧠 AI-assisted stock insights</span>
+              <span class="stat-pill">🎯 Premium CRM workflow</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="panel p-4 h-100">
+            <h5 class="fw-bold mb-3">Tóm tắt nhanh</h5>
+            <div id="snapshotList" class="d-grid gap-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="row g-4 mb-4" id="metricsGrid"></section>
+
+      <section class="row g-4 mb-4">
+        <div class="col-lg-7">
+          <div class="panel p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <h4 class="fw-bold mb-1">Quản lý sản phẩm</h4>
+                <p class="text-light-emphasis mb-0">Thêm, sửa hoặc xoá sản phẩm theo dõi tồn kho.</p>
+              </div>
+            </div>
+            <div class="mb-3">
+              <input id="productSearch" class="form-control" placeholder="Tìm theo tên hoặc thương hiệu..." />
+            </div>
+            <div class="table-responsive">
+              <table class="table table-dark-custom align-middle">
+                <thead>
+                  <tr>
+                    <th>Tên sản phẩm</th>
+                    <th>Thương hiệu</th>
+                    <th>Giá</th>
+                    <th>Tồn kho</th>
+                    <th>Trạng thái</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="productTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="panel p-4">
+            <h4 class="fw-bold mb-3" id="productFormTitle">Thêm sản phẩm mới</h4>
+            <form id="productForm" class="row g-3">
+              <input type="hidden" id="productId" />
+              <div class="col-12">
+                <label class="form-label">Tên sản phẩm</label>
+                <input class="form-control" id="productName" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Thương hiệu</label>
+                <input class="form-control" id="productBrand" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Danh mục</label>
+                <input class="form-control" id="productCategory" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Giá bán</label>
+                <input type="number" class="form-control" id="productPrice" min="0" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Tồn kho</label>
+                <input type="number" class="form-control" id="productStock" min="0" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">SKU</label>
+                <input class="form-control" id="productSku" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Bảo hành</label>
+                <input class="form-control" id="productWarranty" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Màu sắc</label>
+                <input class="form-control" id="productColor" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Đánh giá</label>
+                <input type="number" class="form-control" id="productRating" step="0.1" value="4.8" />
+              </div>
+              <div class="col-12">
+                <label class="form-label">Mô tả</label>
+                <textarea class="form-control" id="productDescription" rows="3"></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Thông số</label>
+                <input class="form-control" id="productSpecs" placeholder="6.7 inch · 256GB · 5G" />
+              </div>
+              <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-accent">Lưu sản phẩm</button>
+                <button type="button" class="btn btn-outline-light" onclick="resetProductForm()">Huỷ</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="row g-4">
+        <div class="col-lg-7">
+          <div class="panel p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <h4 class="fw-bold mb-1">Đơn hàng gần đây</h4>
+                <p class="text-light-emphasis mb-0">Cập nhật trạng thái nhanh cho từng giao dịch.</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-dark-custom align-middle">
+                <thead>
+                  <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Sản phẩm</th>
+                    <th>Doanh thu</th>
+                    <th>Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="orderTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="panel p-4">
+            <h4 class="fw-bold mb-3">Khách hàng</h4>
+            <form id="customerForm" class="row g-3 mb-3">
+              <div class="col-12">
+                <label class="form-label">Tên khách hàng</label>
+                <input class="form-control" id="customerName" required />
+              </div>
+              <div class="col-12">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" id="customerEmail" required />
+              </div>
+              <div class="col-12">
+                <label class="form-label">Số điện thoại</label>
+                <input class="form-control" id="customerPhone" required />
+              </div>
+              <div class="col-12">
+                <label class="form-label">Địa chỉ</label>
+                <input class="form-control" id="customerAddress" />
+              </div>
+              <div class="col-12">
+                <label class="form-label">Phân khúc</label>
+                <select class="form-select" id="customerSegment">
+                  <option value="Regular">Regular</option>
+                  <option value="VIP">VIP</option>
+                  <option value="Wholesale">Wholesale</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-accent">Thêm khách hàng</button>
+              </div>
+            </form>
+            <div id="customerList" class="d-grid gap-2"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const STORAGE_KEY = "lumaphoneAdminData";
+      const cartCount = document.getElementById("cartCount");
+      const metricsGrid = document.getElementById("metricsGrid");
+      const snapshotList = document.getElementById("snapshotList");
+      const productTableBody = document.getElementById("productTableBody");
+      const orderTableBody = document.getElementById("orderTableBody");
+      const customerList = document.getElementById("customerList");
+      const productSearch = document.getElementById("productSearch");
+      const productForm = document.getElementById("productForm");
+      const productFormTitle = document.getElementById("productFormTitle");
+      const customerForm = document.getElementById("customerForm");
+      let editingProductId = null;
+
+      const defaultData = {
+        products: [
+          { id: 1, name: "iPhone 15 Pro Max", brand: "Apple", category: "Flagship", sku: "IPH-15PM-256", price: 1399, stock: 8, warranty: "2 năm", color: "Titanium", rating: 4.9, description: "Chip A17 Pro, camera 48MP, khung titanium", specs: "6.7 inch · 256GB · 5G", status: "Best seller" },
+          { id: 2, name: "Galaxy S24 Ultra", brand: "Samsung", category: "Android", sku: "GAL-S24U-512", price: 1299, stock: 5, warranty: "2 năm", color: "Black", rating: 4.8, description: "Zoom quang học 5x, màn hình Dynamic AMOLED", specs: "6.8 inch · 512GB · S Pen", status: "Hot" },
+          { id: 3, name: "Pixel 8 Pro", brand: "Google", category: "AI Phone", sku: "PIX-8P-128", price: 999, stock: 3, warranty: "1 năm", color: "Porcelain", rating: 4.7, description: "Camera AI, chụp đêm cực tốt", specs: "6.7 inch · 128GB · Tensor G3", status: "Low stock" },
+          { id: 4, name: "OnePlus 12", brand: "OnePlus", category: "Performance", sku: "ONE-12-256", price: 899, stock: 10, warranty: "2 năm", color: "Emerald", rating: 4.6, description: "Sạc siêu nhanh 100W, hiệu năng mạnh mẽ", specs: "6.7 inch · 256GB · 5G", status: "Available" }
+        ],
+        orders: [
+          { id: "ORD-1001", customer: "Lan Nguyen", customerEmail: "lan@example.com", product: "iPhone 15 Pro Max ×1", total: 1399, status: "Completed", paymentMethod: "Card", shippingAddress: "123 Nguyễn Huệ, Q1, TP.HCM", shippingPhone: "0909000001", createdAt: "2026-08-01", note: "Giao đúng hẹn" },
+          { id: "ORD-1002", customer: "Minh Tran", customerEmail: "minh@example.com", product: "Galaxy S24 Ultra ×1", total: 1299, status: "Processing", paymentMethod: "COD", shippingAddress: "45 Lê Duẩn, Đà Nẵng", shippingPhone: "0909000002", createdAt: "2026-08-03", note: "Chờ xác nhận thanh toán" },
+          { id: "ORD-1003", customer: "Thu Le", customerEmail: "thu@example.com", product: "Pixel 8 Pro ×1", total: 999, status: "Pending", paymentMethod: "Bank", shippingAddress: "88 Trần Phú, Hà Nội", shippingPhone: "0909000003", createdAt: "2026-08-05", note: "Cần gọi lại khách hàng" }
+        ],
+        customers: [
+          { id: 1, name: "Lan Nguyen", email: "lan@example.com", phone: "0909000001", address: "123 Nguyễn Huệ, Q1, TP.HCM", segment: "VIP" },
+          { id: 2, name: "Minh Tran", email: "minh@example.com", phone: "0909000002", address: "45 Lê Duẩn, Đà Nẵng", segment: "Regular" }
+        ],
+        promotions: [{ id: 1, code: "WELCOME10", percent: 10, description: "Giảm 10% cho khách hàng mới", expiry: "2026-12-31", minSpend: 500, applicableTo: "Tất cả flagship" }],
+        settings: { autoRestock: true, notifyOrders: true, vipSupport: true }
+      };
+
+      function getCart() {
+        return JSON.parse(localStorage.getItem("lumaCart") || "[]");
+      }
+
+      function renderCartCount() {
+        const cart = getCart();
+        cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+      }
+
+      function loadData() {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (!saved) {
+          saveData(defaultData);
+          return defaultData;
+        }
+        return saved;
+      }
+
+      function saveData(data) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      }
+
+      function getState() {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || defaultData;
+      }
+
+      function setState(data) {
+        saveData(data);
+        renderAll();
+      }
+
+      function renderMetrics() {
+        const state = getState();
+        const totalRevenue = state.orders.filter((order) => order.status === "Completed").reduce((sum, order) => sum + order.total, 0);
+        const pendingOrders = state.orders.filter((order) => order.status === "Pending" || order.status === "Processing").length;
+        const lowStock = state.products.filter((product) => product.stock < 5).length;
+        const metrics = [
+          { title: "Doanh thu", value: `$${totalRevenue.toLocaleString()}`, subtitle: "Từ đơn hoàn tất" },
+          { title: "Đơn hàng", value: state.orders.length, subtitle: "Tổng đơn đang theo dõi" },
+          { title: "Sản phẩm", value: state.products.length, subtitle: "Tổng sản phẩm trong kho" },
+          { title: "Tồn kho thấp", value: lowStock, subtitle: "Cần nhập thêm" }
+        ];
+        metricsGrid.innerHTML = metrics.map((item) => `
+          <div class="col-md-6 col-xl-3">
+            <div class="metric-card p-4 h-100">
+              <p class="text-light-emphasis mb-2">${item.title}</p>
+              <h3 class="fw-bold mb-1">${item.value}</h3>
+              <span class="text-light-emphasis small">${item.subtitle}</span>
+            </div>
+          </div>
+        `).join("");
+
+        snapshotList.innerHTML = `
+          <div class="metric-card p-3">
+            <div class="d-flex justify-content-between">
+              <span class="text-light-emphasis">Khách hàng</span>
+              <strong>${state.customers.length}</strong>
+            </div>
+          </div>
+          <div class="metric-card p-3">
+            <div class="d-flex justify-content-between">
+              <span class="text-light-emphasis">Đang chờ xử lý</span>
+              <strong>${pendingOrders}</strong>
+            </div>
+          </div>
+          <div class="metric-card p-3">
+            <div class="d-flex justify-content-between">
+              <span class="text-light-emphasis">Sản phẩm sắp hết</span>
+              <strong>${lowStock}</strong>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderProducts() {
+        const state = getState();
+        const keyword = productSearch.value.trim().toLowerCase();
+        const filtered = state.products.filter((product) => product.name.toLowerCase().includes(keyword) || product.brand.toLowerCase().includes(keyword));
+
+        if (!filtered.length) {
+          productTableBody.innerHTML = '<tr><td colspan="6" class="text-center text-light-emphasis py-4">Không có sản phẩm phù hợp.</td></tr>';
+          return;
+        }
+
+        productTableBody.innerHTML = filtered.map((product) => `
+          <tr>
+            <td>
+              <div class="fw-semibold">${product.name}</div>
+              <div class="small text-light-emphasis">${product.description}</div>
+              <div class="small text-light-emphasis">SKU: ${product.sku || "N/A"} · ${product.specs || "Thông số đầy đủ"}</div>
+            </td>
+            <td>${product.brand}</td>
+            <td>$${product.price}</td>
+            <td>${product.stock}</td>
+            <td>
+              <span class="status-pill ${product.stock < 5 ? "status-pending" : "status-completed"}">${product.stock < 5 ? "Cần nhập" : product.status}</span>
+            </td>
+            <td>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-light" onclick="editProduct(${product.id})">Sửa</button>
+                <button class="btn btn-sm btn-outline-danger" onclick="deleteProduct(${product.id})">Xoá</button>
+              </div>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      function renderOrders() {
+        const state = getState();
+        orderTableBody.innerHTML = state.orders.map((order) => `
+          <tr>
+            <td><div class="fw-semibold">${order.id}</div><div class="small text-light-emphasis">${order.createdAt}</div></td>
+            <td><div class="fw-semibold">${order.customer}</div><div class="small text-light-emphasis">${order.customerEmail}</div></td>
+            <td><div class="fw-semibold">${order.product}</div><div class="small text-light-emphasis">${order.note}</div></td>
+            <td><div>$${order.total}</div><div class="small text-light-emphasis">${order.paymentMethod}</div></td>
+            <td>
+              <select class="form-select form-select-sm" onchange="updateOrderStatus('${order.id}', this.value)">
+                <option value="Pending" ${order.status === "Pending" ? "selected" : ""}>Pending</option>
+                <option value="Processing" ${order.status === "Processing" ? "selected" : ""}>Processing</option>
+                <option value="Completed" ${order.status === "Completed" ? "selected" : ""}>Completed</option>
+              </select>
+              <div class="small text-light-emphasis mt-2">${order.shippingAddress}</div>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      function renderCustomers() {
+        const state = getState();
+        customerList.innerHTML = state.customers.map((customer) => `
+          <div class="metric-card p-3">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="fw-semibold">${customer.name}</div>
+                <div class="small text-light-emphasis">${customer.email}</div>
+              </div>
+              <span class="badge badge-soft">${customer.phone}</span>
+            </div>
+            <div class="small text-light-emphasis mt-2">${customer.address || "Địa chỉ chưa cập nhật"}</div>
+            <div class="small text-light-emphasis mt-1">Phân khúc: ${customer.segment || "Regular"}</div>
+          </div>
+        `).join("");
+      }
+
+      function renderAll() {
+        renderMetrics();
+        renderProducts();
+        renderOrders();
+        renderCustomers();
+        renderCartCount();
+      }
+
+      function resetProductForm() {
+        productForm.reset();
+        editingProductId = null;
+        productFormTitle.textContent = "Thêm sản phẩm mới";
+        document.getElementById("productId").value = "";
+      }
+
+      function editProduct(id) {
+        const state = getState();
+        const product = state.products.find((item) => item.id === id);
+        if (!product) return;
+        editingProductId = id;
+        document.getElementById("productId").value = product.id;
+        document.getElementById("productName").value = product.name;
+        document.getElementById("productBrand").value = product.brand;
+        document.getElementById("productCategory").value = product.category;
+        document.getElementById("productPrice").value = product.price;
+        document.getElementById("productStock").value = product.stock;
+        document.getElementById("productSku").value = product.sku || "";
+        document.getElementById("productWarranty").value = product.warranty || "";
+        document.getElementById("productColor").value = product.color || "";
+        document.getElementById("productRating").value = product.rating || 4.8;
+        document.getElementById("productDescription").value = product.description;
+        document.getElementById("productSpecs").value = product.specs || "";
+        productFormTitle.textContent = "Chỉnh sửa sản phẩm";
+      }
+
+      function deleteProduct(id) {
+        const state = getState();
+        state.products = state.products.filter((product) => product.id !== id);
+        saveData(state);
+        renderAll();
+      }
+
+      function updateOrderStatus(id, status) {
+        const state = getState();
+        state.orders = state.orders.map((order) => (order.id === id ? { ...order, status } : order));
+        saveData(state);
+        renderAll();
+      }
+
+      productForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const state = getState();
+        const payload = {
+          name: document.getElementById("productName").value.trim(),
+          brand: document.getElementById("productBrand").value.trim(),
+          category: document.getElementById("productCategory").value.trim(),
+          price: Number(document.getElementById("productPrice").value),
+          stock: Number(document.getElementById("productStock").value),
+          sku: document.getElementById("productSku").value.trim(),
+          warranty: document.getElementById("productWarranty").value.trim(),
+          color: document.getElementById("productColor").value.trim(),
+          rating: Number(document.getElementById("productRating").value || 4.8),
+          description: document.getElementById("productDescription").value.trim(),
+          specs: document.getElementById("productSpecs").value.trim(),
+          status: Number(document.getElementById("productStock").value) < 5 ? "Low stock" : "Available"
+        };
+
+        if (!payload.name || !payload.brand || !payload.category) return;
+
+        if (editingProductId) {
+          state.products = state.products.map((product) => (product.id === editingProductId ? { ...product, ...payload } : product));
+        } else {
+          state.products.push({ id: Date.now(), ...payload });
+        }
+
+        saveData(state);
+        resetProductForm();
+      });
+
+      customerForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const state = getState();
+        const payload = {
+          id: Date.now(),
+          name: document.getElementById("customerName").value.trim(),
+          email: document.getElementById("customerEmail").value.trim(),
+          phone: document.getElementById("customerPhone").value.trim(),
+          address: document.getElementById("customerAddress").value.trim(),
+          segment: document.getElementById("customerSegment").value || "Regular"
+        };
+        if (!payload.name || !payload.email || !payload.phone) return;
+        state.customers.push(payload);
+        saveData(state);
+        this.reset();
+      });
+
+      productSearch.addEventListener("input", renderProducts);
+
+      function resetDemoData() {
+        if (confirm("Bạn có chắc muốn khôi phục dữ liệu mẫu?")) {
+          saveData(defaultData);
+        }
+      }
+
+      renderAll();
+    </script>
+  </body>
+</html>

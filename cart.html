@@ -1,129 +1,349 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Cart | LumaPhone</title>
+    <title>Giỏ hàng | LumaPhone</title>
+    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Google Fonts & Bootstrap Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    
     <style>
-      body { font-family: "Inter", sans-serif; background: linear-gradient(135deg, #07111f 0%, #102442 45%, #091425 100%); color: #eaf2ff; }
+      body { 
+        font-family: "Inter", sans-serif; 
+        background: linear-gradient(135deg, #07111f 0%, #102442 45%, #091425 100%); 
+        color: #eaf2ff; 
+        min-height: 100vh;
+      }
       .navbar { background: rgba(8, 14, 29, 0.92); backdrop-filter: blur(10px); }
       .panel { background: rgba(15, 27, 47, 0.95); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; }
       .btn-accent { background: linear-gradient(135deg, #4f8cff, #9f7cff); color: #fff; border: none; }
       .btn-accent:hover { color: #fff; filter: brightness(1.08); }
+      .cart-img { width: 60px; height: 60px; object-fit: cover; border-radius: 12px; }
+      
+      .user-dropdown-menu {
+        background: #0f1b2f;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      }
+      .user-dropdown-menu .dropdown-item {
+        color: #eaf2ff;
+        transition: all 0.2s;
+      }
+      .user-dropdown-menu .dropdown-item:hover {
+        background: rgba(79, 140, 255, 0.2);
+        color: #fff;
+      }
     </style>
   </head>
   <body>
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <!-- Navbar Navigation (Đã xóa liên kết Quản trị) -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top py-2">
       <div class="container">
-        <a class="navbar-brand fw-bold" href="index.html">LumaPhone</a>
+        <a class="navbar-brand fw-bold fs-4 d-flex align-items-center gap-2" href="index.html">
+          <i class="bi bi-phone-vibe text-info"></i> LumaPhone
+        </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
           <span class="navbar-toggler-icon"></span>
         </button>
+
         <div class="collapse navbar-collapse" id="navLinks">
           <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-            <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
-            <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
-            <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
-            <li class="nav-item"><a class="nav-link active" href="cart.html">Cart <span id="cartCount" class="badge rounded-pill bg-light text-dark">0</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+            <li class="nav-item"><a class="nav-link" href="customer.html">Cửa hàng</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+            <li class="nav-item">
+              <a class="nav-link active fw-semibold" href="cart.html">
+                Giỏ hàng <span id="cartCount" class="badge rounded-pill bg-danger">0</span>
+              </a>
+            </li>
           </ul>
+
+          <!-- Khu vực Tài khoản người dùng -->
+          <div id="userAuthArea"></div>
         </div>
       </div>
     </nav>
 
+    <!-- Main Content -->
     <main class="container py-5">
-      <div class="panel p-4 p-lg-5">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-          <div>
-            <h2 class="fw-bold">Your cart</h2>
-            <p class="text-light-emphasis mb-0">Review your selected smartphones and proceed to checkout.</p>
+      <div class="row g-4">
+        <!-- Danh sách sản phẩm -->
+        <div class="col-lg-8">
+          <div class="panel p-4 p-lg-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h2 class="fw-bold m-0">Giỏ hàng của bạn</h2>
+                <p class="text-secondary mb-0">Kiểm tra lại danh sách sản phẩm trước khi thanh toán.</p>
+              </div>
+              <button class="btn btn-outline-danger btn-sm" onclick="clearCart()">
+                <i class="bi bi-trash me-1"></i>Xóa giỏ
+              </button>
+            </div>
+            <div id="cartItems"></div>
           </div>
-          <button class="btn btn-outline-light" onclick="clearCart()">Clear cart</button>
         </div>
-        <div id="cartItems"></div>
-        <div class="mt-4 border-top border-light border-opacity-10 pt-3">
-          <div class="d-flex justify-content-between">
-            <h5>Total</h5>
-            <h5 id="cartTotal">$0</h5>
+
+        <!-- Khung Thanh toán -->
+        <div class="col-lg-4">
+          <div class="panel p-4 p-lg-5">
+            <h4 class="fw-bold mb-4">Thông tin thanh toán</h4>
+            <form id="checkoutForm" class="row g-3">
+              <div class="col-12">
+                <label class="form-label small text-secondary">Tên người nhận</label>
+                <input class="form-control bg-dark text-white border-secondary" id="shippingName" placeholder="VD: Nguyễn Văn A" required />
+              </div>
+              <div class="col-12">
+                <label class="form-label small text-secondary">Địa chỉ giao hàng</label>
+                <input class="form-control bg-dark text-white border-secondary" id="shippingAddress" placeholder="Số nhà, đường, quận/huyện..." required />
+              </div>
+              <div class="col-12">
+                <label class="form-label small text-secondary">Số điện thoại</label>
+                <input class="form-control bg-dark text-white border-secondary" id="shippingPhone" placeholder="VD: 0901234567" required />
+              </div>
+              <div class="col-12">
+                <label class="form-label small text-secondary">Phương thức thanh toán</label>
+                <select class="form-select bg-dark text-white border-secondary" id="paymentMethod">
+                  <option value="Thanh toán khi nhận hàng (COD)">Thanh toán khi nhận hàng (COD)</option>
+                  <option value="Chuyển khoản ngân hàng">Chuyển khoản ngân hàng</option>
+                  <option value="Ví MoMo / ZaloPay">Ví MoMo / ZaloPay</option>
+                </select>
+              </div>
+              
+              <hr class="border-secondary my-3" />
+              
+              <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="text-secondary">Tổng thanh toán:</span>
+                  <strong id="cartTotal" class="fs-4 text-info">0 VNĐ</strong>
+                </div>
+              </div>
+              
+              <div class="col-12 mt-3">
+                <button type="submit" class="btn btn-accent w-100 py-2 fw-semibold">
+                  <i class="bi bi-bag-check me-2"></i>Xác nhận Đặt hàng
+                </button>
+              </div>
+            </form>
           </div>
-          <button class="btn btn-accent mt-3" onclick="checkout()">Checkout</button>
         </div>
       </div>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-      const cartCount = document.getElementById("cartCount");
-      const cartItems = document.getElementById("cartItems");
-      const cartTotal = document.getElementById("cartTotal");
-      function getCart() {
-        return JSON.parse(localStorage.getItem("lumaCart") || "[]");
+      const cartCount = document.getElementById("cartCount"); 
+      const cartItems = document.getElementById("cartItems"); 
+      const cartTotal = document.getElementById("cartTotal"); 
+
+      function getCart() { 
+        return JSON.parse(localStorage.getItem("lumaCart") || "[]"); 
       }
-      function saveCart(cart) {
-        localStorage.setItem("lumaCart", JSON.stringify(cart));
+
+      function saveCart(cart) { 
+        localStorage.setItem("lumaCart", JSON.stringify(cart)); 
       }
-      function renderCartCount() {
-        const cart = getCart();
-        cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+      function formatCurrency(amount) {
+        return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
       }
-      function renderCart() {
-        const cart = getCart();
-        if (!cart.length) {
-          cartItems.innerHTML = '<div class="alert alert-secondary">Your cart is empty. Browse the homepage to add phones.</div>';
-          cartTotal.textContent = "$0";
-          renderCartCount();
-          return;
-        }
-        let html = "";
-        let total = 0;
-        cart.forEach((item) => {
-          total += item.price * item.quantity;
+
+      function renderCartCount() { 
+        const cart = getCart(); 
+        cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0); 
+      }
+
+      function renderCart() { 
+        const cart = getCart(); 
+        if (!cart.length) { 
+          cartItems.innerHTML = '<div class="alert alert-secondary text-center py-4">Giỏ hàng của bạn đang trống.<br/><a href="customer.html" class="btn btn-sm btn-accent mt-3">Quay lại chọn mua</a></div>'; 
+          cartTotal.textContent = formatCurrency(0); 
+          renderCartCount(); 
+          return; 
+        } 
+
+        let html = ""; 
+        let total = 0; 
+        
+        cart.forEach((item) => { 
+          const itemTotal = item.price * item.quantity;
+          total += itemTotal; 
           html += `
-            <div class="d-flex justify-content-between align-items-center border-bottom border-light border-opacity-10 py-3">
-              <div>
-                <h6 class="mb-1">${item.name}</h6>
-                <p class="mb-0 text-light-emphasis">$${item.price} × ${item.quantity}</p>
+            <div class="d-flex justify-content-between align-items-center border-bottom border-secondary border-opacity-25 py-3">
+              <div class="d-flex align-items-center gap-3">
+                <img src="${item.image || 'https://via.placeholder.com/60'}" class="cart-img" alt="${item.name}" />
+                <div>
+                  <h6 class="mb-1 fw-bold text-white">${item.name}</h6>
+                  <p class="mb-0 text-info fw-semibold">${formatCurrency(item.price)}</p>
+                </div>
               </div>
               <div class="d-flex align-items-center gap-2">
-                <button class="btn btn-sm btn-outline-light" onclick="updateQuantity(${item.id}, -1)">-</button>
-                <span>${item.quantity}</span>
-                <button class="btn btn-sm btn-outline-light" onclick="updateQuantity(${item.id}, 1)">+</button>
+                <button class="btn btn-sm btn-outline-light px-2" onclick="updateQuantity(${item.id}, -1)">-</button>
+                <span class="fw-bold px-2">${item.quantity}</span>
+                <button class="btn btn-sm btn-outline-light px-2" onclick="updateQuantity(${item.id}, 1)">+</button>
+                <button class="btn btn-sm btn-outline-danger ms-2" onclick="removeItem(${item.id})"><i class="bi bi-x-lg"></i></button>
               </div>
             </div>
+          `; 
+        }); 
+
+        cartItems.innerHTML = html; 
+        cartTotal.textContent = formatCurrency(total); 
+        renderCartCount(); 
+      }
+
+      function updateQuantity(id, value) { 
+        const cart = getCart(); 
+        const item = cart.find((entry) => entry.id === id); 
+        if (!item) return; 
+
+        item.quantity += value; 
+        if (item.quantity <= 0) { 
+          const updated = cart.filter((entry) => entry.id !== id); 
+          saveCart(updated); 
+        } else { 
+          saveCart(cart); 
+        } 
+        renderCart(); 
+      }
+
+      function removeItem(id) {
+        let cart = getCart();
+        cart = cart.filter((entry) => entry.id !== id);
+        saveCart(cart);
+        renderCart();
+      }
+
+      function clearCart() { 
+        if (getCart().length === 0) return;
+        if (confirm("Bạn có chắc chắn muốn xóa toàn bộ sản phẩm trong giỏ hàng?")) {
+          saveCart([]); 
+          renderCart(); 
+        }
+      }
+
+      // XỬ LÝ LẤY TÊN THUẦN TÚY ĐỂ ĐIỀN VÀO Ô TÊN NGƯỜI NHẬN
+      function fillUserInfo() {
+        const rawUser = localStorage.getItem("lumaUser");
+        if (!rawUser) return;
+
+        let nameOnly = "";
+        try {
+          const parsed = JSON.parse(rawUser);
+          nameOnly = parsed.fullName || parsed.name || parsed.username || "";
+        } catch (e) {
+          nameOnly = rawUser;
+        }
+
+        if (nameOnly) {
+          document.getElementById("shippingName").value = nameOnly;
+        }
+      }
+
+      // HIỂN THỊ DROPDOWN TÀI KHOẢN TRÊN NAVBAR
+      function checkUserAuth() {
+        const authArea = document.getElementById("userAuthArea");
+        const rawUserData = localStorage.getItem("lumaUser");
+        let displayName = "";
+
+        if (rawUserData) {
+          try {
+            const parsed = JSON.parse(rawUserData);
+            displayName = parsed.fullName || parsed.name || parsed.email || "Tài khoản";
+          } catch (e) {
+            displayName = rawUserData;
+          }
+        }
+
+        if (displayName) {
+          authArea.innerHTML = `
+            <div class="dropdown">
+              <button class="btn btn-outline-info btn-sm rounded-pill dropdown-toggle px-3 d-flex align-items-center gap-2" 
+                      type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle"></i>
+                <span style="max-width: 120px;" class="text-truncate">${displayName}</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu mt-2">
+                <li>
+                  <a class="dropdown-item py-2" href="profile.html">
+                    <i class="bi bi-clock-history me-2 text-info"></i>Lịch sử đặt hàng
+                  </a>
+                </li>
+                <li><hr class="dropdown-divider border-secondary opacity-25"></li>
+                <li>
+                  <button class="dropdown-item py-2 text-danger" onclick="logout()">
+                    <i class="bi bi-box-arrow-right me-2"></i>Đăng xuất
+                  </button>
+                </li>
+              </ul>
+            </div>
           `;
-        });
-        cartItems.innerHTML = html;
-        cartTotal.textContent = `$${total}`;
-        renderCartCount();
-      }
-      function updateQuantity(id, value) {
-        const cart = getCart();
-        const item = cart.find((entry) => entry.id === id);
-        if (!item) return;
-        item.quantity += value;
-        if (item.quantity <= 0) {
-          const updated = cart.filter((entry) => entry.id !== id);
-          saveCart(updated);
         } else {
-          saveCart(cart);
+          authArea.innerHTML = `
+            <div class="d-flex gap-2">
+              <a href="login.html" class="btn btn-outline-info btn-sm rounded-pill px-3">Đăng nhập</a>
+              <a href="register.html" class="btn btn-accent btn-sm rounded-pill px-3">Đăng ký</a>
+            </div>
+          `;
         }
-        renderCart();
       }
-      function clearCart() {
-        saveCart([]);
-        renderCart();
+
+      function logout() {
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("lumaUser");
+        window.location.reload();
       }
-      function checkout() {
-        if (!getCart().length) {
-          alert("Your cart is empty.");
-          return;
-        }
-        alert("Checkout is ready. We will contact you shortly to confirm your order.");
-      }
+
+      // Xử lý submit Form Đặt hàng
+      document.getElementById("checkoutForm").addEventListener("submit", function (event) { 
+        event.preventDefault(); 
+        const cart = getCart(); 
+        
+        if (!cart.length) { 
+          alert("Giỏ hàng đang trống. Vui lòng thêm sản phẩm trước khi thanh toán."); 
+          return; 
+        } 
+
+        const name = document.getElementById("shippingName").value.trim();
+        const address = document.getElementById("shippingAddress").value.trim();
+        const phone = document.getElementById("shippingPhone").value.trim();
+        const paymentMethod = document.getElementById("paymentMethod").value;
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+        const orderId = "DH" + Math.floor(100000 + Math.random() * 900000);
+        const newOrder = {
+          id: orderId,
+          orderId: orderId,
+          customerName: name,
+          customer: name,
+          phone: phone,
+          address: address,
+          paymentMethod: paymentMethod,
+          items: cart,
+          totalAmount: subtotal,
+          total: subtotal,
+          date: new Date().toLocaleString("vi-VN"),
+          status: "Thành công"
+        };
+
+        const currentOrders = JSON.parse(localStorage.getItem("lumaOrders") || "[]");
+        currentOrders.unshift(newOrder);
+        localStorage.setItem("lumaOrders", JSON.stringify(currentOrders));
+
+        saveCart([]); 
+        this.reset(); 
+
+        alert(`🎉 Đặt hàng thành công!\nMã đơn hàng: #${orderId}\nCảm ơn ${name} đã mua hàng!`); 
+        renderCart(); 
+      });
+
+      // Khởi chạy các hàm
+      checkUserAuth();
       renderCart();
+      fillUserInfo();
     </script>
   </body>
 </html>

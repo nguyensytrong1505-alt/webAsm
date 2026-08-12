@@ -1,68 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Profile | LumaPhone</title>
+    <title>Trang Cá Nhân & Lịch Sử Đơn Hàng | LumaPhone</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <style>
-      body { font-family: "Inter", sans-serif; background: linear-gradient(135deg, #07111f 0%, #102442 45%, #091425 100%); color: #eaf2ff; }
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #07111f 0%, #102442 45%, #091425 100%);
+        color: #eaf2ff;
+        min-height: 100vh;
+      }
       .navbar { background: rgba(8, 14, 29, 0.92); backdrop-filter: blur(10px); }
-      .panel { background: rgba(15, 27, 47, 0.95); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; }
-      .btn-accent { background: linear-gradient(135deg, #4f8cff, #9f7cff); color: #fff; border: none; }
-      .btn-accent:hover { color: #fff; filter: brightness(1.08); }
+      .panel-card {
+        background: rgba(15, 27, 47, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+      }
+      .table-dark-custom {
+        background: transparent;
+        color: #eaf2ff;
+      }
+      .table-dark-custom th, .table-dark-custom td {
+        background: transparent;
+        border-color: rgba(255, 255, 255, 0.1);
+        color: #eaf2ff;
+      }
+      .badge-success-custom {
+        background: rgba(40, 167, 69, 0.2);
+        color: #2ecc71;
+        border: 1px solid rgba(40, 167, 69, 0.4);
+      }
     </style>
   </head>
   <body>
+    <!-- Navbar Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
       <div class="container">
-        <a class="navbar-brand fw-bold" href="index.html">LumaPhone</a>
+        <a class="navbar-brand fw-bold fs-4" href="index.html">LumaPhone</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navLinks">
           <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-            <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
-            <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
-            <li class="nav-item"><a class="nav-link active" href="profile.html">Profile</a></li>
-            <li class="nav-item"><a class="nav-link" href="cart.html">Cart <span id="cartCount" class="badge rounded-pill bg-light text-dark">0</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+            <li class="nav-item"><a class="nav-link" href="customer.html">Cửa hàng</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Liên hệ</a></li>
+            <li class="nav-item"><a class="nav-link" href="cart.html">Giỏ hàng</a></li>
+            <li class="nav-item"><a class="nav-link active" href="profile.html">Tài khoản & Lịch sử</a></li>
           </ul>
+          <div class="d-flex align-items-center gap-3">
+            <span id="welcomeUser" class="text-info fw-semibold"></span>
+            <button class="btn btn-outline-danger btn-sm" onclick="logout()">Đăng xuất</button>
+          </div>
         </div>
       </div>
     </nav>
 
+    <!-- Main Content -->
     <main class="container py-5">
       <div class="row g-4">
+        <!-- Thông tin cá nhân -->
         <div class="col-lg-4">
-          <div class="panel p-4 text-center">
-            <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:90px;height:90px;background:linear-gradient(135deg,#4f8cff,#9f7cff);font-size:2rem;">👤</div>
-            <h3 id="profileName" class="fw-bold">Guest</h3>
-            <p id="profileEmail" class="text-light-emphasis">No account loaded</p>
-            <button class="btn btn-accent" onclick="logout()">Logout</button>
+          <div class="panel-card p-4 text-center">
+            <div class="mb-3">
+              <i class="bi bi-person-circle display-1 text-info"></i>
+            </div>
+            <h4 id="profileName" class="fw-bold mb-1">Khách vãng lai</h4>
+            <p class="text-secondary small mb-3">Thành viên LumaPhone</p>
+            <div class="border-top border-secondary border-opacity-25 pt-3 text-start">
+              <p class="mb-2"><i class="bi bi-shield-check text-success me-2"></i>Trạng thái: <span class="badge bg-success">Đã xác minh</span></p>
+              <p class="mb-0"><i class="bi bi-bag-check text-info me-2"></i>Tổng đơn mua: <strong id="totalOrdersCount" class="text-warning">0</strong></p>
+            </div>
           </div>
         </div>
+
+        <!-- Lịch sử đặt hàng -->
         <div class="col-lg-8">
-          <div class="panel p-4">
-            <h4 class="fw-bold mb-3">Account details</h4>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label class="form-label">Full name</label>
-                <input type="text" class="form-control" id="nameInput" />
-              </div>
-              <div class="col-md-6">
-                <label class="form-label">Phone</label>
-                <input type="text" class="form-control" id="phoneInput" />
-              </div>
-              <div class="col-12">
-                <label class="form-label">Address</label>
-                <textarea class="form-control" id="addressInput" rows="4"></textarea>
-              </div>
-              <div class="col-12">
-                <button class="btn btn-accent" onclick="saveProfile()">Save profile</button>
-              </div>
+          <div class="panel-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h4 class="fw-bold m-0"><i class="bi bi-clock-history me-2 text-info"></i>Lịch sử đặt hàng</h4>
+              <button class="btn btn-outline-secondary btn-sm" onclick="renderOrderHistory()"><i class="bi bi-arrow-clockwise me-1"></i>Làm mới</button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-dark-custom align-middle">
+                <thead>
+                  <tr>
+                    <th>Mã đơn</th>
+                    <th>Ngày đặt</th>
+                    <th>Sản phẩm</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="orderHistoryTable">
+                  <!-- Render bằng JS -->
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -71,43 +109,83 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-      const cartCount = document.getElementById("cartCount");
-      function getCart() {
-        return JSON.parse(localStorage.getItem("lumaCart") || "[]");
+      function formatCurrency(amount) {
+        return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
       }
-      function renderCartCount() {
-        const cart = getCart();
-        cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+      function loadUserInfo() {
+        const storedUser = localStorage.getItem("lumaUser");
+        const welcomeUser = document.getElementById("welcomeUser");
+        const profileName = document.getElementById("profileName");
+
+        if (storedUser) {
+          welcomeUser.textContent = `Xin chào, ${storedUser}`;
+          profileName.textContent = storedUser;
+        } else {
+          welcomeUser.textContent = "Xin chào, Khách";
+          profileName.textContent = "Khách vãng lai";
+        }
       }
-      function loadProfile() {
-        const user = JSON.parse(localStorage.getItem("lumaUser") || "null");
-        if (!user) {
-          window.location.href = "login.html";
+
+      function renderOrderHistory() {
+        const orders = JSON.parse(localStorage.getItem("lumaOrders") || "[]");
+        const tbody = document.getElementById("orderHistoryTable");
+        const totalOrdersCount = document.getElementById("totalOrdersCount");
+
+        // Lấy tên người dùng hiện tại
+        const currentUser = localStorage.getItem("lumaUser") || "";
+
+        // Lọc ra các đơn hàng của người dùng hiện tại (hoặc hiển thị tất cả nếu chưa phân biệt kỹ)
+        const userOrders = orders.filter(o => {
+          if (!currentUser) return true; // Nếu chưa đăng nhập thì hiện lịch sử chung trên máy
+          return o.customerName === currentUser || o.customer === currentUser || o.customerName === "Khách vãng lai";
+        });
+
+        totalOrdersCount.textContent = userOrders.length;
+
+        if (userOrders.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5" class="text-center text-secondary py-4">
+                Bạn chưa có đơn hàng nào.<br/>
+                <a href="customer.html" class="btn btn-sm btn-info mt-2">Đến Cửa hàng ngay</a>
+              </td>
+            </tr>
+          `;
           return;
         }
-        document.getElementById("profileName").textContent = user.fullName;
-        document.getElementById("profileEmail").textContent = user.email;
-        document.getElementById("nameInput").value = user.fullName;
-        document.getElementById("phoneInput").value = user.phone;
-        const profile = JSON.parse(localStorage.getItem("lumaProfile") || "{}" );
-        document.getElementById("addressInput").value = profile.address || "";
+
+        tbody.innerHTML = userOrders.map(o => {
+          // Xử lý chuỗi danh sách sản phẩm
+          let itemList = "";
+          if (Array.isArray(o.items)) {
+            itemList = o.items.map(item => `${item.name} (x${item.quantity})`).join(", ");
+          } else {
+            itemList = o.product || "Sản phẩm LumaPhone";
+          }
+
+          return `
+            <tr>
+              <td class="fw-bold text-info">#${o.id || o.orderId}</td>
+              <td class="small text-secondary">${o.date || o.createdAt || 'Gần đây'}</td>
+              <td class="small" style="max-width: 220px;">${itemList}</td>
+              <td class="text-warning fw-bold">${formatCurrency(o.totalAmount || o.total || 0)}</td>
+              <td><span class="badge badge-success-custom px-2 py-1">${o.status || 'Thành công'}</span></td>
+            </tr>
+          `;
+        }).join('');
       }
-      function saveProfile() {
-        const profile = {
-          fullName: document.getElementById("nameInput").value.trim(),
-          phone: document.getElementById("phoneInput").value.trim(),
-          address: document.getElementById("addressInput").value.trim()
-        };
-        localStorage.setItem("lumaProfile", JSON.stringify(profile));
-        document.getElementById("profileName").textContent = profile.fullName;
-        alert("Profile saved successfully.");
-      }
+
       function logout() {
-        localStorage.removeItem("lumaLoggedIn");
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("lumaUser");
+        alert("Đã đăng xuất thành công!");
         window.location.href = "login.html";
       }
-      loadProfile();
-      renderCartCount();
+
+      // Khởi chạy
+      loadUserInfo();
+      renderOrderHistory();
     </script>
   </body>
 </html>
